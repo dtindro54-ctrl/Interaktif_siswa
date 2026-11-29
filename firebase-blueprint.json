@@ -1,0 +1,222 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private parent/family account preferences synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of account owner." },
+        "displayName": { "type": "string", "description": "Family or account display name." },
+        "activeLearnerId": { "type": "string", "description": "Currently selected learner profile ID." },
+        "reminderEnabled": { "type": "boolean", "description": "Whether daily reminder notifications are enabled." },
+        "reminderHour": { "type": "integer", "description": "Daily reminder hour (0-23)." },
+        "reminderMinute": { "type": "integer", "description": "Daily reminder minute (0-59)." },
+        "weeklyGoalStars": { "type": "integer", "description": "Parent-configured weekly star goal." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "activeLearnerId", "reminderEnabled", "reminderHour", "reminderMinute", "weeklyGoalStars", "createdAt", "updatedAt"]
+    },
+    "LearnerProfile": {
+      "title": "LearnerProfile",
+      "description": "Multi-user family member or student profile with character customization, points, streaks, and badges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Learner nickname." },
+        "gradeLevel": { "type": "string", "description": "School grade or family label." },
+        "role": { "type": "string", "enum": ["STUDENT", "PARENT", "TEACHER"], "description": "Profile role." },
+        "avatarSpecies": { "type": "string", "description": "Selected mascot species." },
+        "avatarColor": { "type": "string", "description": "Selected avatar theme color key." },
+        "avatarAccessory": { "type": "string", "description": "Selected avatar head accessory key." },
+        "avatarFrame": { "type": "string", "description": "Selected avatar frame key." },
+        "points": { "type": "integer", "description": "Total XP / Star points." },
+        "streakDays": { "type": "integer", "description": "Consecutive learning streak in days." },
+        "quizzesCompleted": { "type": "integer", "description": "Total quizzes finished." },
+        "totalCorrect": { "type": "integer", "description": "Total correct answers across quizzes." },
+        "totalQuestions": { "type": "integer", "description": "Total questions answered across quizzes." },
+        "badges": { "type": "array", "description": "Unlocked digital badge IDs." },
+        "dailyMissionCount": { "type": "integer", "description": "Daily missions completed today." },
+        "praiseStickers": { "type": "array", "description": "Encouraging stickers sent by parents." },
+        "classCode": { "type": "string", "description": "Optional joined school classroom code." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "gradeLevel", "role", "avatarSpecies", "avatarColor", "avatarAccessory", "avatarFrame", "points", "streakDays", "quizzesCompleted", "totalCorrect", "totalQuestions", "badges", "dailyMissionCount", "praiseStickers", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed quiz session for monthly parent reports and cross-device history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "learnerId": { "type": "string" },
+        "learnerName": { "type": "string" },
+        "moduleId": { "type": "string" },
+        "moduleTitle": { "type": "string" },
+        "score": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "monthKey": { "type": "string", "description": "YYYY-MM bucket for monthly parent reporting." },
+        "offlineRecorded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "learnerId", "learnerName", "moduleId", "moduleTitle", "score", "correctCount", "totalQuestions", "durationSeconds", "monthKey", "offlineRecorded", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Non-PII public leaderboard entry for motivating daily learning.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "learnerId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "avatarSpecies": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "avatarAccessory": { "type": "string" },
+        "tier": { "type": "string", "enum": ["PERUNGGU", "PERAK", "EMAS", "BERLIAN"] },
+        "points": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "badgesCount": { "type": "integer" },
+        "classCode": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "learnerId", "nickname", "avatarSpecies", "avatarColor", "avatarAccessory", "tier", "points", "streakDays", "badgesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Community learning discussion post for kids, parents, and teachers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["STUDENT", "PARENT", "TEACHER"] },
+        "avatarSpecies": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorRole", "avatarSpecies", "avatarColor", "category", "title", "body", "likesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "School classroom created by a teacher for real-time student progress tracking.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "className": { "type": "string" },
+        "schoolName": { "type": "string" },
+        "classCode": { "type": "string" },
+        "studentCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "teacherName", "className", "schoolName", "classCode", "studentCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "ClassProgress": {
+      "title": "ClassProgress",
+      "description": "Real-time student progress record inside a school classroom.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "classCode": { "type": "string" },
+        "learnerName": { "type": "string" },
+        "avatarSpecies": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "points": { "type": "integer" },
+        "accuracyPercent": { "type": "integer" },
+        "quizzesCompleted": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "lastModuleTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "teacherId", "classCode", "learnerName", "avatarSpecies", "avatarColor", "points", "accuracyPercent", "quizzesCompleted", "streakDays", "lastModuleTitle", "createdAt", "updatedAt"]
+    },
+    "LiveRoom": {
+      "title": "LiveRoom",
+      "description": "Interactive real-time multiplayer quiz room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "moduleId": { "type": "string" },
+        "moduleTitle": { "type": "string" },
+        "status": { "type": "string", "enum": ["WAITING", "ACTIVE", "FINISHED"] },
+        "currentQuestionIndex": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostName", "roomCode", "moduleId", "moduleTitle", "status", "currentQuestionIndex", "visibility", "createdAt", "updatedAt"]
+    },
+    "LiveParticipant": {
+      "title": "LiveParticipant",
+      "description": "Player score state inside an interactive Live Game room.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "avatarSpecies": { "type": "string" },
+        "avatarColor": { "type": "string" },
+        "score": { "type": "integer" },
+        "answeredCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roomId", "nickname", "avatarSpecies", "avatarColor", "score", "answeredCount", "visibility", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only family account settings and notification preferences."
+    },
+    "/users/{userId}/learners/{learnerId}": {
+      "schema": { "$ref": "#/entities/LearnerProfile" },
+      "description": "Multi-user family member / learner profiles under an authenticated account."
+    },
+    "/users/{userId}/quiz_attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Historical quiz attempts for monthly parent reporting and cloud sync."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard entries."
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Community learning discussions shared by learners, parents, and teachers."
+    },
+    "/classrooms/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "School classrooms managed by teachers."
+    },
+    "/classrooms/{classId}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/ClassProgress" },
+      "description": "Real-time student progress snapshots inside a school classroom."
+    },
+    "/live_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/LiveRoom" },
+      "description": "Interactive multiplayer live quiz rooms."
+    },
+    "/live_rooms/{roomId}/participants/{participantId}": {
+      "schema": { "$ref": "#/entities/LiveParticipant" },
+      "description": "Live scores of players participating in a live quiz room."
+    }
+  }
+}

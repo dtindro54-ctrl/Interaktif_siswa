@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Bintang Pintar</string>
+    <string name="auth_title">Selamat Datang di Bintang Pintar</string>
+    <string name="auth_subtitle">Main kuis seru, kumpulkan lencana digital, bermain live bersama teman, dan pantau progres belajar keluarga serta sekolah!</string>
+    <string name="auth_google_button">Masuk dengan Google</string>
+    <string name="nav_play">Belajar</string>
+    <string name="nav_live">Arena Live</string>
+    <string name="nav_rank">Peringkat</string>
+    <string name="nav_community">Komunitas</string>
+    <string name="nav_portal">Portal</string>
+    <string name="reminder_channel_name">Pengingat Belajar Harian</string>
+    <string name="reminder_channel_desc">Notifikasi ramah setiap hari untuk mengajak anak belajar dan bermain kuis.</string>
+    <string name="reminder_notif_title">Waktunya Petualangan Bintang Pintar!</string>
+    <string name="reminder_notif_body">Ayo selesaikan 1 kuis seru hari ini, jaga streak harianmu, dan raih lencana baru!</string>
+</resources>

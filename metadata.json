@@ -1,0 +1,6 @@
+{
+  "name": "Bintang Pintar",
+  "description": "Game edukatif interaktif anak dengan kuis seru, lencana, mode offline, kustomisasi karakter, live quiz, komunitas, dan laporan progres orang tua serta guru.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
